@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d1b3d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Wolves Gestión</title>
+<style>
+:root{
+  --azul:#0d1b3d;--azul2:#16285a;--azul3:#22397a;--vino:#7a1f3d;--vino2:#9b2a50;
+  --amarillo:#f5c518;--amarilloS:#fff6d1;--fondo:#eef1f7;--blanco:#fff;--texto:#16203a;
+  --gris:#6b7590;--linea:#dde2ee;--verde:#1f8a5b;--verdeS:#e3f5ec;--rojo:#c0392b;--rojoS:#fbe7e4;
+  --naranja:#c97a0a;--naranjaS:#fff1dc;--r:14px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--fondo);color:var(--texto);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px}
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:20;background:var(--azul);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 12px;
+  background-image:linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(0deg,rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:22px 22px;border-bottom:3px solid var(--vino)}
+.hrow{display:flex;align-items:center;gap:10px;max-width:680px;margin:0 auto}
+.hrow svg{width:34px;height:34px;flex:none}
+.htit{font-weight:800;letter-spacing:.3px;font-size:17px;line-height:1.1}
+.hsub{font-size:12px;opacity:.75}
+.hlogo{width:38px;height:38px;border-radius:9px;background:#fff;padding:2px;flex:none}
+.huser{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:7px 11px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap}
+body.colab nav button:not([data-v=cobranza]){display:none}
+body.login nav,body.login .huser{display:none}
+.login-box{max-width:420px;margin:10px auto;text-align:center}
+.login-box img{width:230px;max-width:70%;margin:6px auto 4px;display:block}
+.rolbtn{display:block;width:100%;text-align:left;border:0;border-radius:16px;padding:16px;margin:10px 0;cursor:pointer;font-family:inherit;color:#fff}
+.rolbtn b{display:block;font-size:17px}.rolbtn span{font-size:13px;opacity:.85}
+.pin{font-size:28px;letter-spacing:10px;text-align:center;padding:14px}
+@keyframes sacude{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}.sacude{animation:sacude .3s 2}
+main{max-width:680px;margin:0 auto;padding:14px 14px 30px}
+h2{font-size:19px;margin:6px 2px 12px}
+h3{font-size:15px;margin:18px 2px 8px;color:var(--azul2)}
+.card{background:var(--blanco);border-radius:var(--r);padding:14px;box-shadow:0 1px 3px rgba(13,27,61,.08);margin-bottom:10px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.kpi{background:var(--blanco);border-radius:var(--r);padding:12px;box-shadow:0 1px 3px rgba(13,27,61,.08)}
+.kpi .l{font-size:12px;color:var(--gris)}
+.kpi .v{font-size:20px;font-weight:800;margin-top:3px}
+.kpi.ing .v{color:var(--verde)} .kpi.egr .v{color:var(--rojo)}
+.kpi.full{grid-column:1/-1;background:var(--azul);color:#fff}
+.kpi.full .l{color:#c9d3ee}
+.barra{height:8px;background:#ffffff33;border-radius:5px;overflow:hidden;margin-top:8px}
+.barra i{display:block;height:100%;background:var(--amarillo)}
+.aviso{background:var(--amarilloS);border-left:5px solid var(--amarillo);border-radius:10px;padding:11px 12px;margin-bottom:10px;font-size:14px}
+.aviso b{display:block;margin-bottom:2px}
+.fila{display:flex;align-items:center;gap:10px;padding:11px 2px;border-bottom:1px solid var(--linea)}
+.fila:last-child{border-bottom:0}
+.fila .info{flex:1;min-width:0}
+.fila .n{font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fila .s{font-size:12.5px;color:var(--gris);margin-top:2px}
+.fila .m{font-weight:750;text-align:right;white-space:nowrap}
+.tap{cursor:pointer}
+.av{width:38px;height:38px;border-radius:50%;background:var(--azul3);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none;font-size:14px}
+.chip{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:20px}
+.st-vencido{background:var(--rojoS);color:var(--rojo)}
+.st-porvencer{background:var(--naranjaS);color:var(--naranja)}
+.st-corriente{background:var(--verdeS);color:var(--verde)}
+.st-baja{background:#e7e9ef;color:var(--gris)}
+.btn{border:0;border-radius:11px;padding:11px 14px;font-size:14.5px;font-weight:700;cursor:pointer;background:var(--azul2);color:#fff;font-family:inherit}
+.btn.sec{background:#e4e8f3;color:var(--azul2)}
+.btn.vino{background:var(--vino)}
+.btn.ok{background:var(--verde)}
+.btn.peligro{background:var(--rojoS);color:var(--rojo)}
+.btn.sm{padding:7px 10px;font-size:13px;border-radius:9px}
+.btn.wa{background:#1f9e55}
+.btn.full{width:100%}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btns .btn{flex:1}
+.fab{position:fixed;right:18px;bottom:calc(86px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:50%;background:var(--vino);color:#fff;border:0;font-size:30px;box-shadow:0 4px 12px rgba(122,31,61,.4);z-index:15;cursor:pointer;line-height:1}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--blanco);border-top:1px solid var(--linea);display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:20}
+nav button{flex:1;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:var(--gris);padding:4px 0;cursor:pointer;font-family:inherit;font-weight:600}
+nav button svg{width:23px;height:23px}
+nav button.on{color:var(--vino)}
+input,select,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--linea);border-radius:10px;font-size:15px;font-family:inherit;background:#fff;color:var(--texto)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--azul3)}
+label{display:block;font-size:12.5px;font-weight:700;color:var(--gris);margin:10px 0 4px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg{display:flex;background:#e4e8f3;border-radius:11px;padding:3px;margin-bottom:12px}
+.seg button{flex:1;border:0;background:none;padding:8px 4px;border-radius:9px;font-weight:700;font-size:13px;color:var(--azul2);cursor:pointer;font-family:inherit}
+.seg button.on{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.barbusq{display:flex;gap:8px;margin-bottom:10px}
+.barbusq input{flex:2}.barbusq select{flex:1}
+.vacio{text-align:center;color:var(--gris);padding:26px 10px;font-size:14px}
+.mesnav{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.mesnav b{font-size:16px;text-transform:capitalize}
+.cat{margin:8px 0}
+.cat .t{display:flex;justify-content:space-between;font-size:13px}
+.cat .b{height:7px;background:#e4e8f3;border-radius:5px;overflow:hidden;margin-top:4px}
+.cat .b i{display:block;height:100%}
+.dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:14px}
+.dl dt{color:var(--gris)} .dl dd{margin:0;font-weight:600;word-break:break-word}
+.modal{position:fixed;inset:0;background:rgba(13,27,61,.55);z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:#fff;width:100%;max-width:680px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom))}
+.sheet h2{margin-top:0;display:flex;justify-content:space-between;align-items:center}
+.x{background:#e4e8f3;border:0;border-radius:50%;width:32px;height:32px;font-size:18px;cursor:pointer;color:var(--azul2)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(70px + env(safe-area-inset-top));background:var(--azul);color:#fff;padding:10px 16px;border-radius:30px;font-size:14px;z-index:60;box-shadow:0 4px 14px rgba(0,0,0,.25);max-width:90%}
+.meses{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.meses span{background:#e4e8f3;color:var(--azul2);padding:4px 9px;border-radius:20px;font-size:12.5px;font-weight:700;text-transform:capitalize}
+.peq{font-size:12.5px;color:var(--gris)}
+.sep{height:1px;background:var(--linea);margin:12px 0}
+textarea{min-height:90px;resize:vertical}
+.rep{width:100%;border-collapse:collapse;font-size:13.5px}
+.rep th,.rep td{padding:7px 8px;border:1px solid var(--linea);text-align:left;white-space:nowrap}
+.rep th{background:#e9eef8;font-size:12.5px}.rep .num{text-align:right}
+.rep .rl{font-weight:800;font-size:12.5px;color:#111}
+.r-ing{background:#dff0d8!important}.r-eg{background:#f4a3a0!important}.r-ut{background:#bcd3ef!important}.r-nr{background:#fde49b!important}
+.er{max-width:520px}
+#printArea{display:none}
+.doc{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#111;font-size:12px}
+.doc-h{display:flex;align-items:center;gap:14px;border-bottom:3px solid #7a1f3d;padding-bottom:8px;margin-bottom:14px}
+.doc-h img{width:70px}.doc-t{font-size:18px;font-weight:800}.doc-s{font-size:11px;color:#555}
+.doc table{width:100%;border-collapse:collapse;margin:6px 0}.doc th,.doc td{border:1px solid #cfd5e3;padding:5px 7px;text-align:left;vertical-align:middle}
+.doc th{background:#e9eef8;font-size:11px}.doc .num{text-align:right}
+.doc-foto{width:130px;height:130px;object-fit:cover;border-radius:10px;border:2px solid #0d1b3d}
+.doc-ini{display:flex;align-items:center;justify-content:center;background:#22397a;color:#fff;font-weight:800;font-size:40px}
+.doc-mini{width:38px;height:38px;object-fit:cover;border-radius:50%}.doc-mini.doc-ini{font-size:13px}
+.doc-nom{font-size:20px;font-weight:800}.doc h4{margin:16px 0 4px;font-size:13px;color:#16285a}
+.doc-salud{margin-top:12px;padding:9px 11px;border:2px solid #f5c518;background:#fff6d1;border-radius:8px}
+.doc-lista tr{break-inside:avoid}
+@page{size:letter;margin:12mm}
+@media print{html,body{background:#fff!important}body.imprimiendo>*:not(#printArea){display:none!important}body.imprimiendo #printArea{display:block!important}
+  header,nav,.fab,.noprint,.toast{display:none!important}body{background:#fff;padding:0}main{max-width:none;padding:0}
+  .card{box-shadow:none;border:1px solid #ccc;break-inside:avoid}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media(min-width:820px){main,.hrow{max-width:960px}.kpis{grid-template-columns:repeat(4,1fr)}.sheet{max-width:640px;border-radius:20px;margin-bottom:5vh}.modal{align-items:center}.seg button{font-size:14px}}
+.ing{color:var(--verde)} .egr{color:var(--rojo)}
+.sello{display:inline-block;background:var(--vino);color:#fff;font-size:11px;font-weight:800;padding:3px 8px;border-radius:6px;letter-spacing:.4px}
+</style>
+</head>
+<body>
+<header>
+  <div class="hrow">
+    <img src="logo-lobo.png" alt="" class="hlogo">
+    <div style="flex:1;min-width:0"><div class="htit" id="hNombre">Academia Wolves</div><div class="hsub" id="hSub">Gestión de alumnos y finanzas</div></div>
+    <button id="hUser" class="huser" onclick="cerrarSesion()" hidden></button>
+  </div>
+</header>
+<main id="view"></main>
+<div id="printArea"></div>
+<nav id="nav">
+  <button data-v="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</button>
+  <button data-v="alumnos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M17 14.5c2.4 0 4 1.5 4.6 4"/></svg>Alumnos</button>
+  <button data-v="cobranza"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M9 15l2 2 4-4"/></svg>Cobranza</button>
+  <button data-v="movimientos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 4v16M7 4L3 8M7 4l4 4M17 20V4M17 20l-4-4M17 20l4-4"/></svg>Finanzas</button>
+  <button data-v="mas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Respaldo</button>
+</nav>
+<input type="file" id="fileImport" accept=".json,application/json" hidden>
+
+<script>
+"use strict";
+/* ============ utilidades ============ */
+const $=(s,r=document)=>r.querySelector(s);
+const pad=n=>String(n).padStart(2,'0');
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtMoney=new Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN'});
+const money=n=>fmtMoney.format(Number(n)||0);
+const MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const MES3=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+function hoy(){const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`}
+const mesDe=f=>String(f).slice(0,7);
+function sumMes(m,k){let[y,mm]=m.split('-').map(Number);mm+=k;y+=Math.floor((mm-1)/12);mm=((mm-1)%12+12)%12+1;return `${y}-${pad(mm)}`}
+function diasEnMes(m){const[y,mm]=m.split('-').map(Number);return new Date(y,mm,0).getDate()}
+const SABADOS=[['1','Primer sábado'],['2','Segundo sábado'],['3','Tercer sábado'],['4','Cuarto sábado'],['ultimo','Último sábado']];
+const txtSab=s=>(SABADOS.find(x=>x[0]===String(s))||SABADOS[0])[1];
+function fechaVenc(m,sab){                       // fecha del sábado de pago que le toca en el mes m
+  const[y,mm]=m.split('-').map(Number);const sats=[];
+  for(let d=1;d<=diasEnMes(m);d++)if(new Date(y,mm-1,d).getDay()===6)sats.push(d);
+  const d=String(sab)==='ultimo'?sats[sats.length-1]:sats[Math.min((parseInt(sab)||1)-1,sats.length-1)];
+  return `${m}-${pad(d)}`}
+function isoD(d){return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`}
+function sumDias(f,k){const d=new Date(f+'T12:00:00');d.setDate(d.getDate()+k);return isoD(d)}
+function proxSabado(f){const d=new Date(f+'T12:00:00');while(d.getDay()!==6)d.setDate(d.getDate()+1);return isoD(d)}
+function fmtFechaLarga(f){const[y,m,d]=f.split('-').map(Number);return `${d} de ${MESES[m-1]} de ${y}`}
+function pagaEnSabado(a,sab){const m=mesDe(sab);return a.activo&&mesDe(a.fechaInicio||sab)<=m&&fechaVenc(m,a.sabado)===sab}
+function edad(f){if(!f)return null;const t=hoy();let e=Number(t.slice(0,4))-Number(f.slice(0,4));if(t.slice(5)<f.slice(5))e--;return e}
+const RUBROS=[['costo','Costo directo'],['operativo','Gasto operativo'],['financiero','Gasto financiero'],['norecurrente','No recurrente'],['impuesto','Impuesto']];
+const rubroDe=c=>(S.config.rubros||{})[c]||'operativo';
+function sabadosMes(m){return[1,2,3,4,5].map(i=>fechaVenc(m,String(i))).filter((f,i,arr)=>arr.indexOf(f)===i&&mesDe(f)===m)}
+function sabDesdeDia(d){d=Number(d)||1;return d<=7?'1':d<=14?'2':d<=21?'3':'ultimo'}
+function diffDias(a,b){return Math.round((new Date(b+'T12:00:00')-new Date(a+'T12:00:00'))/864e5)}
+function fmtMes(m){const[y,mm]=m.split('-').map(Number);return `${MESES[mm-1]} ${y}`}
+function fmtMesC(m){const[y,mm]=m.split('-').map(Number);return `${MES3[mm-1]} ${y}`}
+function fmtFecha(f){if(!f)return '—';const[y,m,d]=f.split('-').map(Number);return `${d} ${MES3[m-1]} ${y}`}
+function avatar(a,px=38){return a.foto?`<img class="av" alt="" src="${a.foto}" style="width:${px}px;height:${px}px;object-fit:cover;padding:0">`
+  :`<div class="av" style="width:${px}px;height:${px}px;font-size:${Math.round(px*.37)}px">${esc(iniciales(a.nombre))}</div>`}
+function iniciales(n){return String(n||'?').trim().split(/\s+/).slice(0,2).map(p=>p[0]).join('').toUpperCase()}
+function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2600)}
+function telWa(t){let d=String(t||'').replace(/\D/g,'');if(d.length===10)d='52'+d;return d}
+
+/* ============ almacenamiento local ============ */
+const KEY='wolves-gestion';
+const DEF=()=>({version:1,config:{
+  nombre:'Academia Wolves',
+  sedes:['Academia Wolves','CETMEJA','Instituto Vélez'],
+  catIngreso:['Mensualidad','Inscripción','Material','Torneo','Patrocinio','Curso externo','Otro ingreso'],
+  catEgreso:['Material VEX','Electrónica / Arduino','Impresión 3D','Renta','Pago a instructores','Transporte','Torneos','Publicidad','Servicios','Comisiones bancarias','Gasto extraordinario','Impuestos','Otro gasto'],
+  rubros:{'Material VEX':'costo','Electrónica / Arduino':'costo','Impresión 3D':'costo','Pago a instructores':'costo','Torneos':'costo',
+    'Renta':'operativo','Transporte':'operativo','Publicidad':'operativo','Servicios':'operativo','Otro gasto':'operativo',
+    'Comisiones bancarias':'financiero','Gasto extraordinario':'norecurrente','Impuestos':'impuesto'},
+  metodos:['Efectivo','Transferencia','Tarjeta'],
+  diasAviso:5,folio:1,ultimoRespaldo:null,pinHash:'lmr293hbap'},
+  alumnos:[],pagos:[],movimientos:[]});
+let S=null,PERSIST=false;
+const DB={
+  open(){return new Promise((res,rej)=>{try{const r=indexedDB.open(KEY,1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}})},
+  async get(){try{const db=await this.open();return await new Promise((res,rej)=>{const q=db.transaction('kv').objectStore('kv').get('state');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}catch(e){return null}},
+  async set(v){try{const db=await this.open();await new Promise((res,rej)=>{const tx=db.transaction('kv','readwrite');tx.objectStore('kv').put(v,'state');tx.oncomplete=res;tx.onerror=()=>rej(tx.error)})}catch(e){}}
+};
+function migrar(d){const b=DEF();if(!d||typeof d!=='object')return b;
+  const nuevaCfg=!d.config||!d.config.rubros;d.config=Object.assign(b.config,d.config||{});
+  if(nuevaCfg){['Comisiones bancarias','Gasto extraordinario','Impuestos'].forEach(c=>{if(!d.config.catEgreso.includes(c))d.config.catEgreso.splice(Math.max(0,d.config.catEgreso.length-1),0,c)});
+    d.config.rubros=Object.assign({},b.config.rubros,d.config.rubros||{})}
+  d.alumnos=Array.isArray(d.alumnos)?d.alumnos:[];d.pagos=Array.isArray(d.pagos)?d.pagos:[];d.movimientos=Array.isArray(d.movimientos)?d.movimientos:[];
+  d.alumnos.forEach(a=>{if(!a.sabado){a.sabado=sabDesdeDia(a.diaPago)}delete a.diaPago});return d}
+async function cargar(){let d=await DB.get();if(!d){try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){}}S=migrar(d)}
+function guardar(){S.actualizado=new Date().toISOString();const c=JSON.parse(JSON.stringify(S));DB.set(c);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+/* ============ lógica de cobranza ============ */
+function alumno(id){return S.alumnos.find(a=>a.id===id)}
+function estado(a){
+  const cub=new Set(S.pagos.filter(p=>p.alumnoId===a.id).flatMap(p=>p.meses||[]));
+  const t=hoy();const inicio=mesDe(a.fechaInicio||t);
+  let fin=mesDe(t);
+  if(t<fechaVenc(fin,a.sabado))fin=sumMes(fin,-1);           // el mes solo se debe desde su sábado de pago
+  if(!a.activo&&a.fechaBaja){const fb=mesDe(a.fechaBaja);if(fb<fin)fin=fb}
+  const adeudados=[];for(let m=inicio;m<=fin;m=sumMes(m,1))if(!cub.has(m))adeudados.push(m);
+  let prox=inicio,g=0;while(cub.has(prox)&&g<600){prox=sumMes(prox,1);g++}
+  const fv=fechaVenc(prox,a.sabado);const dias=diffDias(t,fv);
+  const st=!a.activo?'baja':adeudados.length?'vencido':dias<=Number(S.config.diasAviso)?'porvencer':'corriente';
+  return{adeudados,adeudo:adeudados.length*(Number(a.cuota)||0),prox,fv,dias,st,cub};
+}
+const ST_TXT={vencido:'Vencido',porvencer:'Por vencer',corriente:'Al corriente',baja:'Baja'};
+function chip(st){return `<span class="chip st-${st}">${ST_TXT[st]}</span>`}
+function txtVenc(e){
+  if(e.st==='baja')return 'Dado de baja';
+  if(e.st==='vencido')return `Debe ${e.adeudados.length} ${e.adeudados.length===1?'mes':'meses'} (desde ${fmtMesC(e.adeudados[0])})`;
+  if(e.dias===0)return 'Vence hoy';
+  if(e.dias===1)return 'Vence mañana';
+  return `Próximo pago: ${fmtFecha(e.fv)} (en ${e.dias} días)`;
+}
+
+/* ============ finanzas ============ */
+function itemsFinanzas(filtroMes){
+  const it=[];
+  for(const p of S.pagos){if(filtroMes&&mesDe(p.fecha)!==filtroMes)continue;const a=alumno(p.alumnoId);
+    it.push({origen:'pago',id:p.id,tipo:'ingreso',fecha:p.fecha,monto:Number(p.monto)||0,categoria:p.concepto,metodo:p.metodo,
+      descripcion:(a?a.nombre:'Alumno eliminado')+(p.meses&&p.meses.length?' · '+p.meses.map(fmtMesC).join(', '):'')})}
+  for(const m of S.movimientos){if(filtroMes&&mesDe(m.fecha)!==filtroMes)continue;
+    it.push({origen:'mov',id:m.id,tipo:m.tipo,fecha:m.fecha,monto:Number(m.monto)||0,categoria:m.categoria,metodo:m.metodo,descripcion:m.descripcion||''})}
+  it.sort((a,b)=>b.fecha.localeCompare(a.fecha));
+  const ing=it.filter(x=>x.tipo==='ingreso').reduce((s,x)=>s+x.monto,0);
+  const egr=it.filter(x=>x.tipo==='egreso').reduce((s,x)=>s+x.monto,0);
+  return{it,ing,egr};
+}
+
+/* ============ usuarios: administrador y colaborador ============ */
+function cyrb53(str,seed=0){let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0,ch;i<str.length;i++){ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}
+  h1=Math.imul(h1^(h1>>>16),2246822507);h1^=Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507);h2^=Math.imul(h1^(h1>>>13),3266489909);return(4294967296*(2097151&h2)+(h1>>>0)).toString(36)}
+const hashPin=pin=>cyrb53('wolves-pin:'+String(pin).trim());
+let ROL=null,FALLOS=0,BLOQ_HASTA=0,OCULTO_DESDE=0;
+const esColab=()=>ROL==='colab';
+const VISTAS_COLAB=['cobranza','alumno'];
+function iniciarSesion(rol){ROL=rol;FALLOS=0;VISTA=rol==='colab'?'cobranza':'inicio';if(rol==='colab')UI.filtroCob='sabado';render();window.scrollTo(0,0);toast(rol==='admin'?'Sesión de administrador':'Modo colaborador: solo cobros')}
+async function cerrarSesion(){if(ROL==='admin'||await preguntar('¿Salir del modo colaborador? Para volver a entrar como administrador se pedirá el PIN.','Salir')){ROL=null;cerrarModal();render()}}
+function vLogin(){
+  $('#view').innerHTML=`<div class="login-box"><img src="logo.png" alt="Wolves Academia de Robótica">
+    <h2 style="margin:14px 0 4px">¿Quién va a usar la app?</h2><p class="peq" style="margin:0 0 6px">Elige tu perfil para continuar.</p>
+    <button class="rolbtn" style="background:var(--azul2)" onclick="pedirPin()"><b>🔒 Administrador</b><span>Acceso completo: alumnos, finanzas, reportes y respaldos. Requiere PIN.</span></button>
+    <button class="rolbtn" style="background:var(--verde)" onclick="iniciarSesion('colab')"><b>🧾 Colaborador</b><span>Solo cobros: ver a quién le toca pagar, registrar pagos y enviar comprobantes.</span></button></div>`;
+}
+function pedirPin(){
+  modal('PIN de administrador',`<form id="fPin"><input id="pinIn" class="pin" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="8" required placeholder="••••••">
+    <p class="peq" id="pinMsg" style="text-align:center;min-height:18px"></p><div class="btns"><button type="button" class="btn sec" onclick="cerrarModal()">Cancelar</button><button class="btn vino">Entrar</button></div></form>`,
+  m=>{const i=m.querySelector('#pinIn');setTimeout(()=>i.focus(),50);
+    m.querySelector('#fPin').onsubmit=ev=>{ev.preventDefault();const msg=m.querySelector('#pinMsg');
+      if(Date.now()<BLOQ_HASTA){msg.textContent=`Demasiados intentos. Espera ${Math.ceil((BLOQ_HASTA-Date.now())/1000)} s.`;return}
+      if(hashPin(i.value)===S.config.pinHash){cerrarModal();iniciarSesion('admin');return}
+      FALLOS++;i.value='';i.classList.remove('sacude');void i.offsetWidth;i.classList.add('sacude');
+      if(FALLOS>=5){BLOQ_HASTA=Date.now()+30000;FALLOS=0;msg.textContent='PIN incorrecto. Bloqueado 30 segundos.'}else msg.textContent=`PIN incorrecto (${FALLOS} de 5).`}})
+}
+
+/* ============ navegación ============ */
+let VISTA='inicio',PARAM=null;
+const UI={mesMov:mesDe(hoy()),mesRep:mesDe(hoy()),filtroCob:'sabado',sabSel:proxSabado(hoy()),busq:'',sedeF:'',tipoMov:'todos',verBajas:false};
+function ir(v,p=null){if(esColab()&&!VISTAS_COLAB.includes(v))v='cobranza';VISTA=v;PARAM=p;render();window.scrollTo(0,0)}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>ir(b.dataset.v));
+function render(){
+  $('#hNombre').textContent=S.config.nombre;
+  document.body.classList.toggle('login',!ROL);document.body.classList.toggle('colab',esColab());
+  const hu=$('#hUser');hu.hidden=!ROL;hu.textContent=esColab()?'🧾 Colaborador · Salir':'🔒 Admin · Bloquear';
+  $('#hSub').textContent=esColab()?'Modo colaborador · solo cobros':'Gestión de alumnos y finanzas';
+  if(!ROL){document.querySelectorAll('.fab').forEach(f=>f.remove());vLogin();return}
+  if(esColab()&&!VISTAS_COLAB.includes(VISTA))VISTA='cobranza';
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===({alumno:'alumnos',reporte:'movimientos'}[VISTA]||VISTA)));
+  document.querySelectorAll('.fab').forEach(f=>f.remove());
+  ({inicio:vInicio,alumnos:vAlumnos,alumno:vAlumno,reporte:vReporte,cobranza:vCobranza,movimientos:vMovimientos,mas:vMas}[VISTA]||vInicio)();
+}
+function fab(fn){const b=document.createElement('button');b.className='fab';b.textContent='+';b.onclick=fn;document.body.appendChild(b)}
+
+/* ============ modales ============ */
+function modal(titulo,html,montar){
+  cerrarModal();const m=document.createElement('div');m.className='modal';m.id='modal';
+  m.innerHTML=`<div class="sheet"><h2>${esc(titulo)}<button class="x" aria-label="Cerrar">×</button></h2>${html}</div>`;
+  m.addEventListener('click',e=>{if(e.target===m)cerrarModal()});
+  m.querySelector('.x').onclick=cerrarModal;document.body.appendChild(m);if(montar)montar(m);
+}
+function cerrarModal(){const m=$('#modal');if(m)m.remove()}
+function preguntar(msg,ok='Aceptar',peligro=false){return new Promise(res=>{
+  modal('Confirmar',`<p style="margin:4px 0 16px">${msg}</p><div class="btns"><button class="btn sec" id="cNo">Cancelar</button><button class="btn ${peligro?'peligro':'vino'}" id="cSi">${esc(ok)}</button></div>`,
+  m=>{m.querySelector('#cNo').onclick=()=>{cerrarModal();res(false)};m.querySelector('#cSi').onclick=()=>{cerrarModal();res(true)};m.querySelector('.x').onclick=()=>{cerrarModal();res(false)}})})}
+const opts=(arr,sel)=>arr.map(o=>`<option ${o===sel?'selected':''}>${esc(o)}</option>`).join('');
+
+/* ============ vista: inicio ============ */
+function filaCobro(a,e){
+  return `<div class="fila"><span class="tap" onclick="ir('alumno','${a.id}')">${avatar(a)}</span>
+  <div class="info tap" onclick="ir('alumno','${a.id}')"><div class="n">${esc(a.nombre)}</div><div class="s">${esc(a.sede||'')} · ${txtVenc(e)}</div></div>
+  <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px">${e.st==='vencido'?`<div class="m egr">${money(e.adeudo)}</div>`:chip(e.st)}
+  <div class="btns" style="flex-wrap:nowrap">${a.telefono?`<button class="btn wa sm" onclick="recordatorio('${a.id}')">WhatsApp</button>`:''}<button class="btn ok sm" onclick="formPago('${a.id}')">Cobrar</button></div></div></div>`;
+}
+function vInicio(){
+  const t=hoy(),m=mesDe(t);const act=S.alumnos.filter(a=>a.activo);
+  const ests=act.map(a=>({a,e:estado(a)}));
+  const venc=ests.filter(x=>x.e.st==='vencido').sort((x,y)=>y.e.adeudo-x.e.adeudo);
+  const pv=ests.filter(x=>x.e.st==='porvencer').sort((x,y)=>x.e.dias-y.e.dias);
+  const adeudo=venc.reduce((s,x)=>s+x.e.adeudo,0);
+  const pagaron=ests.filter(x=>x.e.cub.has(m)).length;
+  const f=itemsFinanzas(m);
+  const dRes=S.config.ultimoRespaldo?diffDias(S.config.ultimoRespaldo.slice(0,10),t):null;
+  const hayDatos=S.alumnos.length||S.pagos.length||S.movimientos.length;
+  let h=`<h2>Resumen de ${fmtMes(m)}</h2>`;
+  if(hayDatos&&(dRes===null||dRes>=7))h+=`<div class="aviso tap" onclick="ir('mas')"><b>¿Sabías qué? Tus datos solo viven en este dispositivo.</b>${dRes===null?'Aún no haces ningún respaldo.':`Tu último respaldo fue hace ${dRes} días.`} Toca aquí para respaldar.</div>`;
+  if(!S.alumnos.length)h+=`<div class="card"><b>Bienvenido.</b><p class="peq" style="margin:6px 0 12px">Empieza registrando a tus alumnos con su cuota mensual y el sábado que les toca pagar; la app calcula sola quién está al corriente y quién debe.</p><button class="btn vino full" onclick="formAlumno()">Registrar primer alumno</button></div>`;
+  h+=`<div class="kpis">
+    <div class="kpi full"><div class="l">Balance del mes</div><div class="v">${money(f.ing-f.egr)}</div>
+      <div class="l" style="margin-top:6px">${pagaron} de ${act.length} alumnos activos pagaron ${MESES[Number(m.slice(5))-1]}</div>
+      <div class="barra"><i style="width:${act.length?Math.round(pagaron/act.length*100):0}%"></i></div></div>
+    <div class="kpi ing"><div class="l">Ingresos del mes</div><div class="v">${money(f.ing)}</div></div>
+    <div class="kpi egr"><div class="l">Egresos del mes</div><div class="v">${money(f.egr)}</div></div>
+    <div class="kpi"><div class="l">Adeudo total</div><div class="v egr">${money(adeudo)}</div></div>
+    <div class="kpi"><div class="l">Alumnos activos</div><div class="v">${act.length}</div></div></div>`;
+  const cumple=act.filter(a=>a.fechaNacimiento&&a.fechaNacimiento.slice(5,7)===m.slice(5)).sort((x,y)=>x.fechaNacimiento.slice(8).localeCompare(y.fechaNacimiento.slice(8)));
+  const cumpleHtml=cumple.length?`<h3>🎂 Cumpleaños de ${MESES[Number(m.slice(5))-1]} (${cumple.length})</h3><div class="card">${cumple.map(a=>{const dia=Number(a.fechaNacimiento.slice(8));const esHoy=a.fechaNacimiento.slice(5)===t.slice(5);
+    return `<div class="fila tap" onclick="ir('alumno','${a.id}')">${avatar(a)}<div class="info"><div class="n">${esc(a.nombre)}</div><div class="s">${dia} de ${MESES[Number(m.slice(5))-1]} · cumple ${Number(m.slice(0,4))-Number(a.fechaNacimiento.slice(0,4))} años</div></div>${esHoy?'<span class="sello">¡HOY!</span>':''}</div>`}).join('')}</div>`:'';
+  const ps=proxSabado(t);const tocan=act.filter(a=>pagaEnSabado(a,ps));const pendS=tocan.filter(a=>!estado(a).cub.has(mesDe(ps)));
+  h+=`<div class="card tap" onclick="UI.filtroCob='sabado';UI.sabSel='${ps}';ir('cobranza')" style="border-left:5px solid var(--vino)">
+    <div class="peq">${ps===t?'HOY ES SÁBADO DE COBRO':'PRÓXIMO SÁBADO DE COBRO'}</div>
+    <div style="font-weight:800;font-size:17px;margin-top:2px">Sábado ${fmtFechaLarga(ps)}</div>
+    <div style="margin-top:4px">${tocan.length?`Pagan <b>${tocan.length}</b> ${tocan.length===1?'alumno':'alumnos'} · faltan <b>${pendS.length}</b> · esperado <b>${money(pendS.reduce((s,a)=>s+(Number(a.cuota)||0),0))}</b>`:'Ningún alumno paga ese sábado.'}</div>
+    <div class="peq" style="margin-top:6px">Toca para ver la lista →</div></div>`;
+  h+=`<h3>Pagos vencidos (${venc.length})</h3><div class="card">${venc.length?venc.slice(0,8).map(x=>filaCobro(x.a,x.e)).join(''):'<div class="vacio">Nadie tiene pagos vencidos.</div>'}
+    ${venc.length>8?`<button class="btn sec full" onclick="UI.filtroCob='vencido';ir('cobranza')">Ver los ${venc.length}</button>`:''}</div>`;
+  h+=`<h3>Por vencer en ${S.config.diasAviso} días (${pv.length})</h3><div class="card">${pv.length?pv.map(x=>filaCobro(x.a,x.e)).join(''):'<div class="vacio">Sin pagos próximos.</div>'}</div>`;
+  h+=cumpleHtml;
+  h+=`<div class="btns" style="margin-top:12px"><button class="btn ok" onclick="formPago()">Registrar pago</button><button class="btn vino" onclick="formMov('egreso')">Registrar gasto</button></div>`;
+  $('#view').innerHTML=h;
+}
+
+/* ============ vista: alumnos ============ */
+function vAlumnos(){
+  $('#view').innerHTML=`<h2 style="display:flex;justify-content:space-between;align-items:center">Alumnos<button class="btn vino sm" onclick="pdfLista()">📄 PDF de la lista</button></h2>
+  <div class="barbusq"><input id="busq" placeholder="Buscar nombre o tutor" value="${esc(UI.busq)}"><select id="sedeF"><option value="">Todas las sedes</option>${opts(S.config.sedes,UI.sedeF)}</select></div>
+  <div class="seg"><button class="${!UI.verBajas?'on':''}" onclick="UI.verBajas=false;vAlumnos()">Activos</button><button class="${UI.verBajas?'on':''}" onclick="UI.verBajas=true;vAlumnos()">Bajas</button></div>
+  <div class="card" id="lista"></div>`;
+  $('#busq').oninput=e=>{UI.busq=e.target.value;listaAlumnos()};
+  $('#sedeF').onchange=e=>{UI.sedeF=e.target.value;listaAlumnos()};
+  listaAlumnos();fab(()=>formAlumno());
+}
+function listaAlumnos(){
+  const q=UI.busq.trim().toLowerCase();
+  const l=S.alumnos.filter(a=>a.activo!==UI.verBajas&&(!UI.sedeF||a.sede===UI.sedeF)&&(!q||(a.nombre+' '+(a.tutor||'')).toLowerCase().includes(q)))
+    .sort((a,b)=>a.nombre.localeCompare(b.nombre,'es'));
+  $('#lista').innerHTML=l.length?l.map(a=>{const e=estado(a);return `<div class="fila tap" onclick="ir('alumno','${a.id}')">${avatar(a)}
+    <div class="info"><div class="n">${esc(a.nombre)}</div><div class="s">${esc(a.sede||'')}${a.grupo?' · '+esc(a.grupo):''} · ${money(a.cuota)}/mes</div></div>${a.salud?'<span class="chip st-vencido" title="Tiene enfermedad o alergia registrada">⚠ Salud</span>':''}${chip(e.st)}</div>`}).join('')
+    :`<div class="vacio">${S.alumnos.length?'Sin resultados.':'Aún no hay alumnos. Usa el botón + para agregar.'}</div>`;
+}
+function vAlumno(){
+  const a=alumno(PARAM);if(!a)return ir('alumnos');const e=estado(a);
+  const pagos=S.pagos.filter(p=>p.alumnoId===a.id).sort((x,y)=>y.fecha.localeCompare(x.fecha));
+  const total=pagos.reduce((s,p)=>s+(Number(p.monto)||0),0);
+  $('#view').innerHTML=`${esColab()?`<button class="btn sec sm" onclick="ir('cobranza')">← Cobranza</button>`:`<button class="btn sec sm" onclick="ir('alumnos')">← Alumnos</button>`}
+  <div class="card" style="margin-top:10px"><div style="display:flex;gap:12px;align-items:center">${avatar(a,64)}
+  <div style="flex:1;min-width:0"><div style="font-weight:800;font-size:17px">${esc(a.nombre)}</div><div class="peq">${esc(a.sede||'')}${a.grupo?' · '+esc(a.grupo):''}</div></div>${chip(e.st)}</div>
+  <div class="sep"></div><div style="font-weight:700">${txtVenc(e)}</div>
+  ${e.st==='vencido'?`<div class="egr" style="font-weight:800;font-size:20px;margin-top:4px">${money(e.adeudo)}</div><div class="meses">${e.adeudados.map(m=>`<span>${fmtMes(m)}</span>`).join('')}</div>`:''}
+  <div class="btns" style="margin-top:12px">${a.activo?`<button class="btn ok" onclick="formPago('${a.id}')">Registrar pago</button>`:''}${a.telefono?`<button class="btn wa" onclick="recordatorio('${a.id}')">Recordatorio</button>`:''}</div></div>
+  <div class="card"><dl class="dl">
+    ${a.salud?`<dt>Salud</dt><dd><span class="chip st-vencido" style="white-space:normal">⚠ ${esc(a.salud)}</span></dd>`:''}
+    <dt>Nacimiento</dt><dd>${a.fechaNacimiento?`${fmtFecha(a.fechaNacimiento)} (${edad(a.fechaNacimiento)} años)`:'—'}</dd>
+    <dt>Tutor</dt><dd>${esc(a.tutor||'—')}</dd><dt>Teléfono</dt><dd>${esc(a.telefono||'—')}</dd>
+    <dt>Cuota</dt><dd>${money(a.cuota)} al mes</dd><dt>Paga el</dt><dd>${txtSab(a.sabado)} de cada mes</dd>
+    <dt>Inicio</dt><dd>${fmtFecha(a.fechaInicio)}</dd>${!a.activo?`<dt>Baja</dt><dd>${fmtFecha(a.fechaBaja)}</dd>`:''}
+    <dt>Total pagado</dt><dd>${money(total)}</dd>${a.activo?`<dt>Próximas fechas</dt><dd>${[0,1,2,3,4,5].map(k=>fmtFecha(fechaVenc(sumMes(mesDe(hoy()),k),a.sabado))).join('<br>')}</dd>`:''}${a.notas?`<dt>Notas</dt><dd>${esc(a.notas)}</dd>`:''}</dl>
+    ${esColab()?'':`<button class="btn vino sm full" style="margin-top:12px" onclick="pdfFicha('${a.id}')">📄 Descargar ficha en PDF</button>
+    <div class="btns" style="margin-top:8px"><button class="btn sec sm" onclick="formAlumno('${a.id}')">Editar</button>
+    <button class="btn sec sm" onclick="toggleBaja('${a.id}')">${a.activo?'Dar de baja':'Reactivar'}</button>
+    <button class="btn peligro sm" onclick="borrarAlumno('${a.id}')">Eliminar</button></div>`}</div>
+  <h3>Historial de pagos (${pagos.length})</h3><div class="card">${pagos.length?pagos.map(p=>`<div class="fila tap" onclick="verPago('${p.id}')"><div class="info"><div class="n">${esc(p.concepto)}${p.meses&&p.meses.length?' · '+p.meses.map(fmtMesC).join(', '):''}</div>
+    <div class="s">${fmtFecha(p.fecha)} · ${esc(p.metodo||'')} · Folio ${esc(p.folio||'—')}</div></div><div class="m ing">${money(p.monto)}</div></div>`).join(''):'<div class="vacio">Sin pagos registrados.</div>'}</div>`;
+}
+function reducirFoto(file,lado=320){return new Promise((res,rej)=>{const u=URL.createObjectURL(file);const img=new Image();
+  img.onload=()=>{const s=Math.min(img.width,img.height);const c=document.createElement('canvas');c.width=c.height=lado;
+    c.getContext('2d').drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,lado,lado);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',0.82))};
+  img.onerror=()=>{URL.revokeObjectURL(u);rej()};img.src=u})}
+function formAlumno(id){
+  const a=id?alumno(id):{nombre:'',tutor:'',telefono:'',sede:S.config.sedes[0]||'',grupo:'',fechaInicio:hoy(),cuota:'',sabado:'1',notas:'',activo:true};
+  modal(id?'Editar alumno':'Nuevo alumno',`<form id="fA">
+    <label>Nombre del alumno *</label><input name="nombre" required value="${esc(a.nombre)}">
+    <label>Padre, madre o tutor</label><input name="tutor" value="${esc(a.tutor)}">
+    <label>WhatsApp del tutor (10 dígitos)</label><input name="telefono" inputmode="tel" value="${esc(a.telefono)}">
+    <div class="g2"><div><label>Sede</label><select name="sede">${opts(S.config.sedes,a.sede)}</select></div><div><label>Grupo / horario</label><input name="grupo" value="${esc(a.grupo)}" placeholder="Sáb 10:00"></div></div>
+    <div class="g2"><div><label>Cuota mensual *</label><input name="cuota" type="number" min="0" step="0.01" inputmode="decimal" required value="${esc(a.cuota)}"></div><div><label>Sábado de pago *</label><select name="sabado">${SABADOS.map(([v,t])=>`<option value="${v}" ${String(a.sabado)===v?'selected':''}>${t}</option>`).join('')}</select></div></div>
+    <label>Fecha de inicio (primer mes que paga)</label><input name="fechaInicio" type="date" required value="${esc(a.fechaInicio)}">
+    <label>Foto (opcional)</label><div style="display:flex;align-items:center;gap:12px"><div id="fotoPrev"></div>
+      <div class="btns" style="flex:1"><label class="btn sec sm" style="margin:0;text-align:center;color:var(--azul2);font-size:13px">📷 Tomar o elegir foto<input type="file" id="fotoIn" accept="image/*" hidden></label>
+      <button type="button" class="btn peligro sm" id="fotoDel">Quitar</button></div></div>
+    <label>Fecha de nacimiento</label><input name="fechaNacimiento" type="date" value="${esc(a.fechaNacimiento||'')}">
+    <label>Enfermedades o alergias</label><textarea name="salud" style="min-height:70px" placeholder="Ej. asma (trae inhalador), alergia a la penicilina. Déjalo vacío si no tiene.">${esc(a.salud||'')}</textarea>
+    <label>Notas</label><textarea name="notas" placeholder="Beca, hermanos, quién lo recoge, etc.">${esc(a.notas)}</textarea>
+    <div class="btns" style="margin-top:14px"><button type="button" class="btn sec" onclick="cerrarModal()">Cancelar</button><button class="btn vino">Guardar</button></div></form>`,
+  m=>{let foto=a.foto||'';
+    const pintar=()=>{m.querySelector('#fotoPrev').innerHTML=foto?`<img src="${foto}" alt="" style="width:64px;height:64px;border-radius:50%;object-fit:cover">`:'<div class="av" style="width:64px;height:64px;font-size:22px">?</div>';m.querySelector('#fotoDel').style.display=foto?'':'none'};
+    pintar();
+    m.querySelector('#fotoIn').onchange=async ev=>{const f=ev.target.files[0];ev.target.value='';if(!f)return;try{foto=await reducirFoto(f);pintar()}catch(e){toast('No se pudo leer la imagen')}};
+    m.querySelector('#fotoDel').onclick=()=>{foto='';pintar()};
+    m.querySelector('#fA').onsubmit=ev=>{ev.preventDefault();const d=Object.fromEntries(new FormData(ev.target));
+    d.foto=foto;d.cuota=Number(d.cuota)||0;d.nombre=d.nombre.trim();d.salud=(d.salud||'').trim();
+    if(id)Object.assign(alumno(id),d);else S.alumnos.push(Object.assign({id:uid(),activo:true,creado:new Date().toISOString()},d));
+    guardar();cerrarModal();toast(id?'Alumno actualizado':'Alumno registrado');if(!id&&VISTA!=='alumnos')ir('alumnos');else render()}})
+}
+async function toggleBaja(id){const a=alumno(id);
+  if(a.activo){if(!await preguntar(`¿Dar de baja a <b>${esc(a.nombre)}</b>? Dejará de generar mensualidades desde hoy; su historial se conserva.`,'Dar de baja'))return;a.activo=false;a.fechaBaja=hoy()}
+  else{a.activo=true;delete a.fechaBaja}
+  guardar();render()}
+async function borrarAlumno(id){const a=alumno(id);const n=S.pagos.filter(p=>p.alumnoId===id).length;
+  if(!await preguntar(`¿Eliminar a <b>${esc(a.nombre)}</b>${n?` y sus ${n} pagos`:''}? Esto también quita esos ingresos de tus finanzas. Si solo dejó de venir, mejor usa "Dar de baja".`,'Eliminar',true))return;
+  S.alumnos=S.alumnos.filter(x=>x.id!==id);S.pagos=S.pagos.filter(p=>p.alumnoId!==id);guardar();toast('Alumno eliminado');ir('alumnos')}
+
+/* ============ pagos ============ */
+function formPago(alumnoId){
+  const act=S.alumnos.filter(a=>a.activo).sort((a,b)=>a.nombre.localeCompare(b.nombre,'es'));
+  if(!act.length){toast('Primero registra un alumno');return}
+  const sel=alumnoId||act[0].id;
+  modal('Registrar pago',`<form id="fP">
+    <label>Alumno</label><select name="alumnoId" id="pAl">${act.map(a=>`<option value="${a.id}" ${a.id===sel?'selected':''}>${esc(a.nombre)}</option>`).join('')}</select>
+    <label>Concepto</label><select name="concepto" id="pCon">${opts(S.config.catIngreso,'Mensualidad')}</select>
+    <div id="pMesesBox"><label>¿Cuántos meses paga?</label><select id="pN">${[1,2,3,4,5,6,12].map(n=>`<option value="${n}">${n} ${n===1?'mes':'meses'}</option>`).join('')}</select>
+      <div class="meses" id="pMeses"></div></div>
+    <div class="g2"><div><label>Monto *</label><input name="monto" id="pMonto" type="number" min="0" step="0.01" inputmode="decimal" required></div><div><label>Fecha</label><input name="fecha" type="date" required value="${hoy()}"></div></div>
+    <label>Método</label><select name="metodo">${opts(S.config.metodos,'Efectivo')}</select>
+    <label>Nota</label><input name="nota" placeholder="Opcional">
+    <div class="btns" style="margin-top:14px"><button type="button" class="btn sec" onclick="cerrarModal()">Cancelar</button><button class="btn ok">Guardar pago</button></div></form>`,
+  m=>{
+    let meses=[];
+    const upd=(tocarMonto=true)=>{const a=alumno(m.querySelector('#pAl').value);const esMens=m.querySelector('#pCon').value==='Mensualidad';
+      m.querySelector('#pMesesBox').style.display=esMens?'':'none';
+      if(esMens){const e=estado(a);const n=Number(m.querySelector('#pN').value);meses=[];let x=e.prox;let g=0;
+        while(meses.length<n&&g<600){if(!e.cub.has(x))meses.push(x);x=sumMes(x,1);g++}
+        m.querySelector('#pMeses').innerHTML='Cubre: '+meses.map(mm=>`<span>${fmtMes(mm)}</span>`).join('');
+        if(tocarMonto)m.querySelector('#pMonto').value=(Number(a.cuota)||0)*n}
+      else meses=[]};
+    m.querySelector('#pAl').onchange=()=>upd();m.querySelector('#pCon').onchange=()=>upd();m.querySelector('#pN').onchange=()=>upd();upd();
+    m.querySelector('#fP').onsubmit=ev=>{ev.preventDefault();const d=Object.fromEntries(new FormData(ev.target));
+      const p={id:uid(),alumnoId:d.alumnoId,concepto:d.concepto,meses:d.concepto==='Mensualidad'?meses.slice():[],monto:Number(d.monto)||0,fecha:d.fecha,metodo:d.metodo,nota:d.nota,registradoPor:esColab()?'Colaborador':'Administrador',folio:S.config.folio++};
+      S.pagos.push(p);guardar();cerrarModal();render();verPago(p.id,true)}
+  })
+}
+function textoComprobante(p){const a=alumno(p.alumnoId);
+  return `*${S.config.nombre}*\nComprobante de pago · Folio ${p.folio}\n\nAlumno: ${a?a.nombre:''}\nConcepto: ${p.concepto}${p.meses&&p.meses.length?' ('+p.meses.map(fmtMes).join(', ')+')':''}\nMonto: ${money(p.monto)}\nFecha: ${fmtFecha(p.fecha)}\nMétodo: ${p.metodo||''}\n\n¡Gracias por su pago!`}
+function verPago(id,recien){
+  const p=S.pagos.find(x=>x.id===id);if(!p)return;const a=alumno(p.alumnoId);
+  modal(recien?'Pago registrado':'Detalle del pago',`<div style="text-align:center;margin:4px 0 12px"><span class="sello">FOLIO ${esc(p.folio)}</span>
+    <div class="ing" style="font-size:28px;font-weight:800;margin-top:8px">${money(p.monto)}</div><div class="peq">${esc(a?a.nombre:'')}</div></div>
+    <dl class="dl"><dt>Concepto</dt><dd>${esc(p.concepto)}</dd>${p.meses&&p.meses.length?`<dt>Meses</dt><dd style="text-transform:capitalize">${p.meses.map(fmtMes).join(', ')}</dd>`:''}
+    <dt>Fecha</dt><dd>${fmtFecha(p.fecha)}</dd><dt>Método</dt><dd>${esc(p.metodo||'—')}</dd>${p.registradoPor?`<dt>Registró</dt><dd>${esc(p.registradoPor)}</dd>`:''}${p.nota?`<dt>Nota</dt><dd>${esc(p.nota)}</dd>`:''}</dl>
+    <div class="btns" style="margin-top:16px">${a&&a.telefono?`<a class="btn wa" style="text-align:center;text-decoration:none" href="https://wa.me/${telWa(a.telefono)}?text=${encodeURIComponent(textoComprobante(p))}" target="_blank" rel="noopener">Enviar comprobante</a>`:''}
+    <button class="btn sec" id="cpC">Copiar comprobante</button></div>
+    ${esColab()?'<p class="peq" style="text-align:center">Si hubo un error en este pago, avisa al administrador.</p>':'<button class="btn peligro full" style="margin-top:10px" id="delP">Eliminar pago</button>'}`,
+  m=>{m.querySelector('#cpC').onclick=async()=>{try{await navigator.clipboard.writeText(textoComprobante(p).replace(/\*/g,''));toast('Comprobante copiado')}catch(e){toast('No se pudo copiar')}};
+    if(m.querySelector('#delP'))m.querySelector('#delP').onclick=async()=>{if(!await preguntar(`¿Eliminar el pago con folio ${esc(p.folio)} por ${money(p.monto)}? Los meses que cubría volverán a quedar pendientes.`,'Eliminar',true))return;
+      S.pagos=S.pagos.filter(x=>x.id!==id);guardar();toast('Pago eliminado');render()}})
+}
+function recordatorio(id){
+  const a=alumno(id);const e=estado(a);
+  const txt=e.st==='vencido'
+    ?`Hola${a.tutor?' '+a.tutor:''}, le saludamos de ${S.config.nombre}. Le recordamos que la mensualidad de ${a.nombre} correspondiente a ${e.adeudados.map(fmtMes).join(', ')} está pendiente, por un total de ${money(e.adeudo)}. ¡Gracias!`
+    :`Hola${a.tutor?' '+a.tutor:''}, le saludamos de ${S.config.nombre}. Le recordamos que la mensualidad de ${a.nombre} de ${fmtMes(e.prox)} (${money(a.cuota)}) vence el ${fmtFecha(e.fv)}. ¡Gracias!`;
+  modal('Recordatorio por WhatsApp',`<label>Mensaje (puedes editarlo)</label><textarea id="rTxt" style="min-height:140px">${esc(txt)}</textarea>
+    <p class="peq">Se enviará a ${esc(a.telefono)}.</p><div class="btns"><button class="btn sec" onclick="cerrarModal()">Cancelar</button><a class="btn wa" id="rGo" style="text-align:center;text-decoration:none" target="_blank" rel="noopener">Abrir WhatsApp</a></div>`,
+  m=>{const go=m.querySelector('#rGo');const set=()=>go.href=`https://wa.me/${telWa(a.telefono)}?text=${encodeURIComponent(m.querySelector('#rTxt').value)}`;
+    m.querySelector('#rTxt').oninput=set;set();go.addEventListener('click',()=>setTimeout(cerrarModal,300))})
+}
+
+/* ============ vista: cobranza ============ */
+function vSabado(segHtml){
+  const sab=UI.sabSel,m=mesDe(sab),t=hoy();
+  const lista=S.alumnos.filter(a=>pagaEnSabado(a,sab)).map(a=>({a,e:estado(a)})).sort((x,y)=>x.a.nombre.localeCompare(y.a.nombre,'es'));
+  const pend=lista.filter(x=>!x.e.cub.has(m)),pag=lista.filter(x=>x.e.cub.has(m));
+  const cobradoDia=S.pagos.filter(p=>p.fecha===sab).reduce((s,p)=>s+(Number(p.monto)||0),0);
+  const otros=S.alumnos.filter(a=>a.activo&&!pagaEnSabado(a,sab)).map(a=>({a,e:estado(a)})).filter(x=>x.e.st==='vencido');
+  $('#view').innerHTML=`<h2>Cobranza</h2>${segHtml}
+  <div class="mesnav"><button class="btn sec sm" onclick="UI.sabSel=sumDias(UI.sabSel,-7);vCobranza()">‹</button>
+    <div style="text-align:center"><b style="text-transform:none">Sábado ${fmtFechaLarga(sab)}</b>${sab===t?'<div><span class="sello">HOY</span></div>':''}</div>
+    <button class="btn sec sm" onclick="UI.sabSel=sumDias(UI.sabSel,7);vCobranza()">›</button></div>
+  ${sab!==proxSabado(t)?`<button class="btn sec sm full" style="margin-bottom:10px" onclick="UI.sabSel=proxSabado(hoy());vCobranza()">Ir al próximo sábado</button>`:''}
+  <div class="kpis"><div class="kpi"><div class="l">Les toca pagar</div><div class="v">${lista.length}</div></div>
+    <div class="kpi"><div class="l">Faltan por pagar</div><div class="v egr">${pend.length}</div></div>
+    <div class="kpi"><div class="l">Por cobrar ese día</div><div class="v">${money(pend.reduce((s,x)=>s+(Number(x.a.cuota)||0),0))}</div></div>
+    <div class="kpi ing"><div class="l">Cobrado ese día</div><div class="v">${money(cobradoDia)}</div></div></div>
+  <h3>Pendientes (${pend.length})</h3><div class="card">${pend.length?pend.map(x=>filaCobro(x.a,x.e)).join(''):`<div class="vacio">${lista.length?'Todos los de este sábado ya pagaron.':'Ningún alumno paga este sábado.'}</div>`}</div>
+  <h3>Ya pagaron ${MESES[Number(m.slice(5))-1]} (${pag.length})</h3><div class="card">${pag.length?pag.map(x=>`<div class="fila tap" onclick="ir('alumno','${x.a.id}')">${avatar(x.a)}
+    <div class="info"><div class="n">${esc(x.a.nombre)}</div><div class="s">${esc(x.a.sede||'')}${x.a.grupo?' · '+esc(x.a.grupo):''}</div></div><span class="chip st-corriente">Pagado</span></div>`).join(''):'<div class="vacio">Nadie todavía.</div>'}</div>
+  ${otros.length?`<h3>Otros alumnos con adeudo (${otros.length})</h3><div class="card">${otros.map(x=>filaCobro(x.a,x.e)).join('')}</div><p class="peq">No les toca este sábado, pero deben meses anteriores; si vienen, puedes cobrarles.</p>`:''}`;
+}
+function vCobranza(){
+  const ests=S.alumnos.filter(a=>a.activo).map(a=>({a,e:estado(a)}));
+  const g={vencido:[],porvencer:[],corriente:[]};ests.forEach(x=>g[x.e.st]&&g[x.e.st].push(x));
+  g.vencido.sort((x,y)=>y.e.adeudo-x.e.adeudo);g.porvencer.sort((x,y)=>x.e.dias-y.e.dias);g.corriente.sort((x,y)=>x.e.dias-y.e.dias);
+  const seg=`<div class="seg"><button class="${UI.filtroCob==='sabado'?'on':''}" onclick="UI.filtroCob='sabado';vCobranza()">Por sábado</button>${['vencido','porvencer','corriente'].map(k=>`<button class="${UI.filtroCob===k?'on':''}" onclick="UI.filtroCob='${k}';vCobranza()">${ST_TXT[k]} (${g[k].length})</button>`).join('')}</div>`;
+  if(UI.filtroCob==='sabado')return vSabado(seg);
+  const l=g[UI.filtroCob];const tot=g.vencido.reduce((s,x)=>s+x.e.adeudo,0);
+  $('#view').innerHTML=`<h2>Cobranza</h2>
+  <div class="kpis"><div class="kpi"><div class="l">Por cobrar (vencido)</div><div class="v egr">${money(tot)}</div></div>
+  ${esColab()?'':`<div class="kpi"><div class="l">Esperado mensual</div><div class="v">${money(ests.reduce((s,x)=>s+(Number(x.a.cuota)||0),0))}</div></div>`}</div>
+  ${seg}
+  <div class="card">${l.length?l.map(x=>filaCobro(x.a,x.e)).join(''):'<div class="vacio">Nadie en esta lista.</div>'}</div>
+  <p class="peq">Un mes cuenta como vencido a partir del sábado de pago que le toca a cada alumno. "Por vencer" = faltan ${S.config.diasAviso} días o menos (cámbialo en Respaldo → Ajustes).</p>`;
+}
+
+/* ============ vista: movimientos ============ */
+function vMovimientos(){
+  const f=itemsFinanzas(UI.mesMov);const l=f.it.filter(x=>UI.tipoMov==='todos'||x.tipo===UI.tipoMov);
+  const porCat=(tipo)=>{const o={};f.it.filter(x=>x.tipo===tipo).forEach(x=>o[x.categoria]=(o[x.categoria]||0)+x.monto);return Object.entries(o).sort((a,b)=>b[1]-a[1])};
+  const bars=(arr,tot,color)=>arr.map(([c,v])=>`<div class="cat"><div class="t"><span>${esc(c)}</span><b>${money(v)}</b></div><div class="b"><i style="width:${tot?Math.round(v/tot*100):0}%;background:${color}"></i></div></div>`).join('')||'<div class="peq">Sin registros.</div>';
+  $('#view').innerHTML=`<h2 style="display:flex;justify-content:space-between;align-items:center">Finanzas<button class="btn vino sm" onclick="UI.mesRep=UI.mesMov;ir('reporte')">📊 Reporte mensual</button></h2>
+  <div class="mesnav"><button class="btn sec sm" onclick="UI.mesMov=sumMes(UI.mesMov,-1);vMovimientos()">‹</button><b>${fmtMes(UI.mesMov)}</b><button class="btn sec sm" onclick="UI.mesMov=sumMes(UI.mesMov,1);vMovimientos()">›</button></div>
+  <div class="kpis"><div class="kpi ing"><div class="l">Ingresos</div><div class="v">${money(f.ing)}</div></div><div class="kpi egr"><div class="l">Egresos</div><div class="v">${money(f.egr)}</div></div>
+  <div class="kpi full"><div class="l">Balance</div><div class="v">${money(f.ing-f.egr)}</div></div></div>
+  <div class="btns" style="margin-bottom:12px"><button class="btn ok" onclick="formMov('ingreso')">+ Ingreso</button><button class="btn vino" onclick="formMov('egreso')">+ Egreso</button></div>
+  <div class="card"><b>Ingresos por categoría</b>${bars(porCat('ingreso'),f.ing,'var(--verde)')}<div class="sep"></div><b>Egresos por categoría</b>${bars(porCat('egreso'),f.egr,'var(--vino)')}</div>
+  <div class="seg">${[['todos','Todos'],['ingreso','Ingresos'],['egreso','Egresos']].map(([k,t])=>`<button class="${UI.tipoMov===k?'on':''}" onclick="UI.tipoMov='${k}';vMovimientos()">${t}</button>`).join('')}</div>
+  <div class="card">${l.length?l.map(x=>`<div class="fila tap" onclick="${x.origen==='pago'?`verPago('${x.id}')`:`formMov('${x.tipo}','${x.id}')`}"><div class="info"><div class="n">${esc(x.categoria)}</div>
+    <div class="s">${fmtFecha(x.fecha)}${x.descripcion?' · '+esc(x.descripcion):''}${x.metodo?' · '+esc(x.metodo):''}</div></div><div class="m ${x.tipo==='ingreso'?'ing':'egr'}">${x.tipo==='ingreso'?'+':'−'}${money(x.monto)}</div></div>`).join(''):'<div class="vacio">Sin movimientos este mes.</div>'}</div>
+  <p class="peq">Los pagos de alumnos aparecen aquí como ingresos automáticamente; no los captures dos veces.</p>`;
+}
+function formMov(tipo,id){
+  const mv=id?S.movimientos.find(x=>x.id===id):{tipo,fecha:hoy(),monto:'',categoria:'',descripcion:'',metodo:'Efectivo'};
+  const cats=tipo==='ingreso'?S.config.catIngreso.filter(c=>c!=='Mensualidad'):S.config.catEgreso;
+  modal((id?'Editar ':'Nuevo ')+(tipo==='ingreso'?'ingreso':'egreso'),`<form id="fM">
+    <label>Categoría</label><select name="categoria">${opts(cats,mv.categoria)}</select>
+    <div class="g2"><div><label>Monto *</label><input name="monto" type="number" min="0" step="0.01" inputmode="decimal" required value="${esc(mv.monto)}"></div><div><label>Fecha</label><input name="fecha" type="date" required value="${esc(mv.fecha)}"></div></div>
+    <label>Descripción</label><input name="descripcion" value="${esc(mv.descripcion)}" placeholder="${tipo==='ingreso'?'Ej. Patrocinio RTV Tech':'Ej. 2 kits VEX IQ'}">
+    <label>Método</label><select name="metodo">${opts(S.config.metodos,mv.metodo)}</select>
+    ${tipo==='ingreso'?'<p class="peq">Para mensualidades e inscripciones de alumnos usa "Registrar pago", así cuentan en su cobranza.</p>':''}
+    <div class="btns" style="margin-top:14px">${id?'<button type="button" class="btn peligro" id="delM">Eliminar</button>':'<button type="button" class="btn sec" onclick="cerrarModal()">Cancelar</button>'}<button class="btn ${tipo==='ingreso'?'ok':'vino'}">Guardar</button></div></form>`,
+  m=>{m.querySelector('#fM').onsubmit=ev=>{ev.preventDefault();const d=Object.fromEntries(new FormData(ev.target));d.monto=Number(d.monto)||0;
+      if(id)Object.assign(mv,d);else S.movimientos.push(Object.assign({id:uid(),tipo},d));guardar();cerrarModal();toast('Guardado');render()};
+    const del=m.querySelector('#delM');if(del)del.onclick=async()=>{if(!await preguntar(`¿Eliminar este ${tipo} de ${money(mv.monto)}?`,'Eliminar',true))return;S.movimientos=S.movimientos.filter(x=>x.id!==id);guardar();render()}})
+}
+
+/* ============ PDF de alumnos (vía imprimir → Guardar como PDF) ============ */
+function encabezadoDoc(titulo,sub){return `<div class="doc-h"><img src="logo.png" alt=""><div style="flex:1"><div class="doc-t">${esc(S.config.nombre)}</div><div class="doc-s">${esc(titulo)}</div>${sub?`<div class="doc-s">${sub}</div>`:''}</div><div class="doc-s" style="text-align:right">Generado el<br>${fmtFecha(hoy())}</div></div>`}
+function imprimirDoc(html,titulo){
+  const d=$('#printArea');d.innerHTML=`<div class="doc">${html}</div>`;document.body.classList.add('imprimiendo');
+  const t0=document.title;document.title=titulo;
+  const fin=()=>{document.body.classList.remove('imprimiendo');d.innerHTML='';document.title=t0;window.removeEventListener('afterprint',fin)};
+  window.addEventListener('afterprint',fin);
+  const imgs=[...d.querySelectorAll('img')].map(i=>i.complete?Promise.resolve():new Promise(r=>{i.onload=i.onerror=r}));
+  Promise.all(imgs).then(()=>setTimeout(()=>{try{window.print()}catch(e){toast('Este navegador no permite imprimir');fin()}},150));
+}
+function pdfFicha(id){const a=alumno(id);const e=estado(a);
+  const pagos=S.pagos.filter(p=>p.alumnoId===id).sort((x,y)=>y.fecha.localeCompare(x.fecha));
+  const fila=(k,v)=>`<tr><th>${k}</th><td>${v}</td></tr>`;
+  const html=encabezadoDoc('Ficha del alumno')+`
+  <div style="display:flex;gap:18px;align-items:flex-start">
+    ${a.foto?`<img src="${a.foto}" alt="" class="doc-foto">`:`<div class="doc-foto doc-ini">${esc(iniciales(a.nombre))}</div>`}
+    <div style="flex:1"><div class="doc-nom">${esc(a.nombre)}</div><div class="doc-s" style="margin-bottom:8px">${esc(a.sede||'')}${a.grupo?' · '+esc(a.grupo):''} · ${ST_TXT[e.st]}</div>
+    <table>${fila('Fecha de nacimiento',a.fechaNacimiento?`${fmtFecha(a.fechaNacimiento)} (${edad(a.fechaNacimiento)} años)`:'—')}${fila('Padre, madre o tutor',esc(a.tutor||'—'))}${fila('Teléfono',esc(a.telefono||'—'))}
+    ${fila('Sábado de pago',txtSab(a.sabado)+' de cada mes')}${fila('Cuota mensual',money(a.cuota))}${fila('Fecha de inicio',fmtFecha(a.fechaInicio))}${!a.activo?fila('Fecha de baja',fmtFecha(a.fechaBaja)):''}
+    ${fila('Situación de pago',e.st==='vencido'?`Debe ${money(e.adeudo)} (${e.adeudados.map(fmtMes).join(', ')})`:txtVenc(e))}</table></div></div>
+  <div class="doc-salud"><b>Enfermedades o alergias:</b> ${a.salud?esc(a.salud):'Ninguna registrada.'}</div>
+  ${a.notas?`<p><b>Notas:</b> ${esc(a.notas)}</p>`:''}
+  <h4>Historial de pagos (${pagos.length})</h4>
+  ${pagos.length?`<table><tr><th>Fecha</th><th>Folio</th><th>Concepto</th><th>Meses</th><th>Método</th><th class="num">Monto</th></tr>${pagos.map(p=>`<tr><td>${fmtFecha(p.fecha)}</td><td>${esc(p.folio||'')}</td><td>${esc(p.concepto)}</td><td>${(p.meses||[]).map(fmtMesC).join(', ')}</td><td>${esc(p.metodo||'')}</td><td class="num">${money(p.monto)}</td></tr>`).join('')}
+    <tr><th colspan="5" style="text-align:right">Total pagado</th><th class="num">${money(pagos.reduce((s,p)=>s+(Number(p.monto)||0),0))}</th></tr></table>`:'<p class="doc-s">Sin pagos registrados.</p>'}`;
+  imprimirDoc(html,'Ficha - '+a.nombre);
+}
+function pdfLista(){
+  const q=UI.busq.trim().toLowerCase();
+  const l=S.alumnos.filter(a=>a.activo!==UI.verBajas&&(!UI.sedeF||a.sede===UI.sedeF)&&(!q||(a.nombre+' '+(a.tutor||'')).toLowerCase().includes(q))).sort((a,b)=>a.nombre.localeCompare(b.nombre,'es'));
+  if(!l.length){toast('No hay alumnos en la lista');return}
+  const sub=`${UI.verBajas?'Alumnos dados de baja':'Alumnos activos'}${UI.sedeF?' · '+esc(UI.sedeF):''}${q?' · búsqueda: '+esc(UI.busq):''} · ${l.length} ${l.length===1?'alumno':'alumnos'}`;
+  const html=encabezadoDoc('Lista de alumnos',sub)+`<table class="doc-lista"><tr><th></th><th>Alumno</th><th>Edad</th><th>Sede / grupo</th><th>Tutor y teléfono</th><th>Sábado</th><th>Enfermedades o alergias</th><th>Pago</th></tr>
+  ${l.map(a=>{const e=estado(a);return `<tr><td>${a.foto?`<img src="${a.foto}" alt="" class="doc-mini">`:`<div class="doc-mini doc-ini">${esc(iniciales(a.nombre))}</div>`}</td><td><b>${esc(a.nombre)}</b></td>
+    <td>${a.fechaNacimiento?edad(a.fechaNacimiento):'—'}</td><td>${esc(a.sede||'')}${a.grupo?'<br>'+esc(a.grupo):''}</td><td>${esc(a.tutor||'—')}<br>${esc(a.telefono||'')}</td>
+    <td>${txtSab(a.sabado).replace(' sábado','')}</td><td>${a.salud?`<b style="color:#b0291f">${esc(a.salud)}</b>`:'—'}</td><td>${e.st==='vencido'?`Debe ${money(e.adeudo)}`:ST_TXT[e.st]}</td></tr>`}).join('')}</table>`;
+  imprimirDoc(html,'Lista de alumnos - '+S.config.nombre);
+}
+
+/* ============ vista: reporte mensual (estado de resultados) ============ */
+function calcReporte(m){
+  const sabs=sabadosMes(m);
+  const col=f=>{const i=sabs.findIndex(s=>s>=f);return i<0?sabs.length-1:i};   // cada movimiento va al sábado que cierra su semana
+  const f=itemsFinanzas(m);
+  const ingCol=sabs.map(()=>0),cosCol=sabs.map(()=>0);
+  const R={costo:0,operativo:0,financiero:0,norecurrente:0,impuesto:0};
+  const catIng={},catEgr={};
+  for(const x of f.it){
+    if(x.tipo==='ingreso'){ingCol[col(x.fecha)]+=x.monto;catIng[x.categoria]=(catIng[x.categoria]||0)+x.monto}
+    else{const r=rubroDe(x.categoria);R[r]+=x.monto;if(r==='costo')cosCol[col(x.fecha)]+=x.monto;
+      const k=x.categoria;catEgr[k]=catEgr[k]||{monto:0,rubro:r};catEgr[k].monto+=x.monto}}
+  const ing=f.ing,ub=ing-R.costo,uafirda=ub-R.operativo,uai=uafirda-R.financiero-R.norecurrente,neta=uai-R.impuesto;
+  const act=S.alumnos.filter(a=>a.activo&&mesDe(a.fechaInicio||m)<=m);
+  const pagaron=act.filter(a=>estado(a).cub.has(m)).length;
+  return{m,sabs,ingCol,cosCol,ing,R,ub,uafirda,uai,neta,catIng,catEgr,act:act.length,pagaron,esperado:act.reduce((s,a)=>s+(Number(a.cuota)||0),0)};
+}
+const pct=(v,t)=>t?(v/t*100).toFixed(2).replace('.',',')+'%':'—';
+function vReporte(){
+  const r=calcReporte(UI.mesRep);const sabLbl=r.sabs.map(s=>`Sáb ${Number(s.slice(8))}`);
+  const fila=(lbl,clase,v,conPct)=>`<tr><th class="rl ${clase}">${lbl}</th><td class="num">${money(v)}</td><td class="num peq">${conPct?pct(v,r.ing):''}</td></tr>`;
+  const tablaCat=(o,esEgr)=>{const e=Object.entries(o).map(([k,v])=>esEgr?[k,v.monto,RUBROS.find(x=>x[0]===v.rubro)[1]]:[k,v,'']).sort((a,b)=>b[1]-a[1]);
+    return e.length?`<table class="rep"><tr><th>Categoría</th>${esEgr?'<th>Clasificación</th>':''}<th class="num">Monto</th><th class="num">%</th></tr>${e.map(([k,v,ru])=>`<tr><td>${esc(k)}</td>${esEgr?`<td class="peq">${ru}</td>`:''}<td class="num">${money(v)}</td><td class="num peq">${pct(v,esEgr?Object.values(o).reduce((s,x)=>s+x.monto,0):r.ing)}</td></tr>`).join('')}</table>`:'<div class="peq">Sin registros.</div>'};
+  $('#view').innerHTML=`<div class="noprint"><button class="btn sec sm" onclick="ir('movimientos')">← Finanzas</button>
+  <div class="mesnav" style="margin-top:10px"><button class="btn sec sm" onclick="UI.mesRep=sumMes(UI.mesRep,-1);vReporte()">‹</button><b>${fmtMes(r.m)}</b><button class="btn sec sm" onclick="UI.mesRep=sumMes(UI.mesRep,1);vReporte()">›</button></div>
+  <div class="btns" style="margin-bottom:12px"><button class="btn vino" onclick="imprimirReporte()">Imprimir / Guardar PDF</button><button class="btn sec" onclick="csvReporte()">Exportar CSV</button></div></div>
+  <div id="reporte">
+  <div class="card" style="display:flex;align-items:center;gap:12px"><img src="logo-lobo.png" alt="" style="width:52px;height:52px"><div style="flex:1"><div style="font-weight:800;font-size:18px">${esc(S.config.nombre)}</div><div class="peq">Balance mensual · <span style="text-transform:capitalize">${fmtMes(r.m)}</span></div></div><div class="peq" style="text-align:right">Generado el<br>${fmtFecha(hoy())}</div></div>
+  <div class="card" style="overflow-x:auto"><table class="rep"><tr><th></th>${sabLbl.map(l=>`<th class="num">${l}</th>`).join('')}<th class="num">TOTAL</th></tr>
+    <tr><th class="rl r-ing">INGRESOS BRUTOS</th>${r.ingCol.map(v=>`<td class="num">${money(v)}</td>`).join('')}<td class="num"><b>${money(r.ing)}</b></td></tr>
+    <tr><th class="rl r-eg">COSTOS</th>${r.cosCol.map(v=>`<td class="num">${money(v)}</td>`).join('')}<td class="num"><b>${money(r.R.costo)}</b></td></tr></table>
+    <p class="peq" style="margin:8px 0 0">Cada movimiento cuenta en el sábado que cierra su semana; lo posterior al último sábado se suma a ese último.</p></div>
+  <div class="card" style="overflow-x:auto"><table class="rep er">
+    ${fila('UTILIDAD BRUTA','r-ut',r.ub,true)}${fila('GASTOS OPERATIVOS','r-eg',r.R.operativo)}${fila('UAFIRDA','r-ut',r.uafirda,true)}
+    ${fila('GASTOS FINANCIEROS','r-eg',r.R.financiero)}${fila('NO RECURRENTES','r-nr',r.R.norecurrente)}${fila('UTILIDAD ANTES DE IMPUESTOS','r-ut',r.uai,true)}
+    ${fila('IMPUESTOS','r-eg',r.R.impuesto)}${fila('UTILIDAD NETA','r-ut',r.neta,true)}</table>
+    <p class="peq" style="margin:8px 0 0">Utilidad bruta = ingresos − costos · UAFIRDA = utilidad bruta − gastos operativos · Antes de impuestos = UAFIRDA − financieros − no recurrentes · Neta = antes de impuestos − impuestos. Porcentajes sobre ingresos brutos.</p></div>
+  <div class="card"><b>Cobranza del mes</b><dl class="dl" style="margin-top:8px"><dt>Alumnos activos</dt><dd>${r.act}</dd><dt>Pagaron el mes</dt><dd>${r.pagaron} (${pct(r.pagaron,r.act)})</dd><dt>Mensualidades esperadas</dt><dd>${money(r.esperado)}</dd></dl></div>
+  <div class="card"><b>Ingresos por categoría</b><div style="margin-top:6px">${tablaCat(r.catIng,false)}</div></div>
+  <div class="card"><b>Egresos por categoría</b><div style="margin-top:6px">${tablaCat(r.catEgr,true)}</div></div>
+  </div><p class="peq noprint">La clasificación de cada categoría de egreso (costo, operativo, financiero, no recurrente, impuesto) se cambia en Respaldo → Ajustes.</p>`;
+}
+function imprimirReporte(){try{window.print()}catch(e){toast('Este navegador no permite imprimir')}}
+function csvReporte(){const r=calcReporte(UI.mesRep);
+  const filas=[[S.config.nombre+' · Balance '+fmtMes(r.m)],[],['',...r.sabs.map(s=>'Sábado '+Number(s.slice(8))),'TOTAL'],
+    ['INGRESOS BRUTOS',...r.ingCol.map(v=>v.toFixed(2)),r.ing.toFixed(2)],['COSTOS',...r.cosCol.map(v=>v.toFixed(2)),r.R.costo.toFixed(2)],[],
+    ['UTILIDAD BRUTA',r.ub.toFixed(2),pct(r.ub,r.ing)],['GASTOS OPERATIVOS',r.R.operativo.toFixed(2)],['UAFIRDA',r.uafirda.toFixed(2),pct(r.uafirda,r.ing)],
+    ['GASTOS FINANCIEROS',r.R.financiero.toFixed(2)],['NO RECURRENTES',r.R.norecurrente.toFixed(2)],['UTILIDAD ANTES DE IMPUESTOS',r.uai.toFixed(2),pct(r.uai,r.ing)],
+    ['IMPUESTOS',r.R.impuesto.toFixed(2)],['UTILIDAD NETA',r.neta.toFixed(2),pct(r.neta,r.ing)]];
+  descargar(`balance-wolves-${r.m}.csv`,csv(filas),'text/csv');toast('CSV del balance descargado')}
+
+/* ============ vista: respaldo y ajustes ============ */
+function sello(){const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`}
+function descargar(nombre,contenido,tipo){try{const b=new Blob([contenido],{type:tipo});const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=nombre;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);return true}catch(e){return false}}
+function marcarRespaldo(){S.config.ultimoRespaldo=new Date().toISOString();guardar()}
+async function compartirRespaldo(){
+  const nombre=`respaldo-wolves-${sello()}.json`;const txt=JSON.stringify(S,null,1);
+  try{const f=new File([txt],nombre,{type:'application/json'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Respaldo Wolves'});marcarRespaldo();toast('Respaldo compartido');render();return}}catch(e){if(e&&e.name==='AbortError')return}
+  descargar(nombre,txt,'application/json');marcarRespaldo();toast('Respaldo descargado');render()}
+function csv(filas){return '﻿'+filas.map(r=>r.map(c=>{const s=String(c??'');return /[",\n;]/.test(s)?`"${s.replace(/"/g,'""')}"`:s}).join(',')).join('\n')}
+function csvFinanzas(){const f=itemsFinanzas(null);descargar(`finanzas-wolves-${sello()}.csv`,csv([['Fecha','Tipo','Categoría','Descripción','Método','Monto'],...f.it.map(x=>[x.fecha,x.tipo,x.categoria,x.descripcion,x.metodo||'',x.monto.toFixed(2)])]),'text/csv');toast('CSV de finanzas descargado')}
+function csvAlumnos(){descargar(`alumnos-wolves-${sello()}.csv`,csv([['Nombre','Nacimiento','Edad','Enfermedades o alergias','Tutor','Teléfono','Sede','Grupo','Cuota','Sábado de pago','Inicio','Estado','Meses adeudados','Adeudo'],
+  ...S.alumnos.map(a=>{const e=estado(a);return[a.nombre,a.fechaNacimiento||'',a.fechaNacimiento?edad(a.fechaNacimiento):'',a.salud||'',a.tutor,a.telefono,a.sede,a.grupo,a.cuota,txtSab(a.sabado),a.fechaInicio,ST_TXT[e.st],e.adeudados.map(fmtMes).join(' / '),e.adeudo]})]),'text/csv');toast('CSV de alumnos descargado')}
+$('#fileImport').onchange=async ev=>{const f=ev.target.files[0];ev.target.value='';if(!f)return;
+  try{const d=JSON.parse(await f.text());if(!d||!Array.isArray(d.alumnos)||!Array.isArray(d.pagos))throw 0;
+    if(!await preguntar(`El respaldo trae ${d.alumnos.length} alumnos, ${d.pagos.length} pagos y ${(d.movimientos||[]).length} movimientos. <b>Reemplazará todo lo que hay ahora en este dispositivo.</b> ¿Continuar?`,'Restaurar',true))return;
+    S=migrar(d);guardar();toast('Respaldo restaurado');ir('inicio')}catch(e){toast('Ese archivo no es un respaldo válido')}};
+function vMas(){
+  const c=S.config;const dRes=c.ultimoRespaldo?diffDias(c.ultimoRespaldo.slice(0,10),hoy()):null;
+  $('#view').innerHTML=`<h2>Respaldo y ajustes</h2>
+  <div class="aviso"><b>Respalda cada semana.</b>Todo se guarda solo en este dispositivo (teléfono o tableta). Si lo pierdes, lo formateas o borras los datos del navegador, la información se pierde. Comparte el respaldo a tu Drive, correo o WhatsApp.</div>
+  <div class="card"><div class="peq">Último respaldo: <b>${dRes===null?'nunca':fmtFecha(c.ultimoRespaldo.slice(0,10))+(dRes?` (hace ${dRes} días)`:' (hoy)')}</b></div>
+    <div class="peq" style="margin-top:4px">Almacenamiento protegido: <b>${PERSIST?'sí':'no confirmado'}</b> · ${S.alumnos.length} alumnos · ${S.pagos.length} pagos · ${S.movimientos.length} movimientos</div>
+    <button class="btn vino full" style="margin-top:12px" onclick="compartirRespaldo()">Hacer respaldo ahora</button>
+    <button class="btn sec full" style="margin-top:8px" onclick="document.getElementById('fileImport').click()">Restaurar desde un respaldo</button></div>
+  <h3>Exportar a Excel</h3><div class="card"><div class="btns"><button class="btn sec" onclick="csvFinanzas()">Finanzas (CSV)</button><button class="btn sec" onclick="csvAlumnos()">Alumnos (CSV)</button></div></div>
+  <h3>Ajustes</h3><div class="card"><form id="fC">
+    <label>Nombre del negocio</label><input name="nombre" value="${esc(c.nombre)}">
+    <label>Días de aviso antes del vencimiento</label><input name="diasAviso" type="number" min="0" max="30" value="${esc(c.diasAviso)}">
+    <label>Sedes (una por línea)</label><textarea name="sedes">${esc(c.sedes.join('\n'))}</textarea>
+    <label>Categorías de ingreso (una por línea)</label><textarea name="catIngreso">${esc(c.catIngreso.join('\n'))}</textarea>
+    <label>Categorías de egreso (una por línea)</label><textarea name="catEgreso">${esc(c.catEgreso.join('\n'))}</textarea>
+    <label>Métodos de pago (uno por línea)</label><textarea name="metodos" style="min-height:70px">${esc(c.metodos.join('\n'))}</textarea>
+    <button class="btn vino full" style="margin-top:12px">Guardar ajustes</button></form></div>
+  <h3>Clasificación de egresos para el reporte</h3><div class="card">${c.catEgreso.map((cat,i)=>`<div class="fila"><div class="info"><div class="n">${esc(cat)}</div></div>
+    <select style="width:auto" data-rubro="${i}">${RUBROS.map(([v,t])=>`<option value="${v}" ${rubroDe(cat)===v?'selected':''}>${t}</option>`).join('')}</select></div>`).join('')}</div>
+  <h3>PIN de administrador</h3><div class="card"><form id="fPinC">
+    <div class="g2"><div><label>PIN actual</label><input name="act" type="password" inputmode="numeric" pattern="[0-9]*" required></div><div><label>PIN nuevo (4 a 8 números)</label><input name="nvo" type="password" inputmode="numeric" pattern="[0-9]{4,8}" required></div></div>
+    <button class="btn sec full" style="margin-top:12px">Cambiar PIN</button></form></div>
+  <h3>Zona de riesgo</h3><div class="card"><button class="btn peligro full" onclick="borrarTodo()">Borrar todos los datos</button></div>
+  <p class="peq" style="text-align:center">Wolves Gestión v1.5 · funciona sin internet</p>`;
+  $('#fPinC').onsubmit=ev=>{ev.preventDefault();const d=Object.fromEntries(new FormData(ev.target));
+    if(hashPin(d.act)!==c.pinHash){toast('El PIN actual no es correcto');return}
+    c.pinHash=hashPin(d.nvo);guardar();ev.target.reset();toast('PIN actualizado. Haz un respaldo para conservarlo.')};
+  document.querySelectorAll('[data-rubro]').forEach(s=>s.onchange=()=>{c.rubros=c.rubros||{};c.rubros[c.catEgreso[Number(s.dataset.rubro)]]=s.value;guardar();toast('Clasificación guardada')});
+  $('#fC').onsubmit=ev=>{ev.preventDefault();const d=Object.fromEntries(new FormData(ev.target));const lin=s=>s.split('\n').map(x=>x.trim()).filter(Boolean);
+    c.nombre=d.nombre.trim()||'Academia Wolves';c.diasAviso=Math.max(0,parseInt(d.diasAviso)||0);
+    c.sedes=lin(d.sedes);c.catIngreso=lin(d.catIngreso);c.catEgreso=lin(d.catEgreso);c.metodos=lin(d.metodos);
+    if(!c.catIngreso.includes('Mensualidad'))c.catIngreso.unshift('Mensualidad');
+    if(!c.sedes.length)c.sedes=['Academia Wolves'];if(!c.catEgreso.length)c.catEgreso=['Otro gasto'];if(!c.metodos.length)c.metodos=['Efectivo'];
+    guardar();toast('Ajustes guardados');render()};
+}
+async function borrarTodo(){if(!await preguntar('¿Borrar <b>todos</b> los alumnos, pagos y movimientos de este dispositivo? Haz un respaldo antes. No se puede deshacer.','Borrar todo',true))return;
+  if(!await preguntar('Última confirmación: se borrará todo.','Sí, borrar',true))return;
+  const cfg=S.config;S=DEF();S.config=Object.assign(S.config,cfg,{ultimoRespaldo:null});guardar();toast('Datos borrados');ir('inicio')}
+
+/* ============ arranque ============ */
+(async()=>{
+  await cargar();render();
+  try{if(navigator.storage&&navigator.storage.persist){PERSIST=await navigator.storage.persisted()||await navigator.storage.persist()}}catch(e){}
+  try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden){OCULTO_DESDE=Date.now();return}
+    if(ROL==='admin'&&OCULTO_DESDE&&Date.now()-OCULTO_DESDE>5*60*1000){ROL=null;cerrarModal();toast('Sesión de administrador cerrada por inactividad')}
+    if(S)render()});
+})();
+</script>
+</body>
+</html>
