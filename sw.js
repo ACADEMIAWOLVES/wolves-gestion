@@ -1,5 +1,5 @@
 // Wolves Gestión: guarda la app en caché para que abra sin internet.
-const CACHE = 'wolves-gestion-v1.5';
+const CACHE = 'wolves-gestion-v1.8';
 const ARCHIVOS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-512-maskable.png', './logo.png', './logo-lobo.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARCHIVOS)).then(() => self.skipWaiting()));
